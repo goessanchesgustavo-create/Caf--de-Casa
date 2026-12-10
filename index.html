@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Café de Casa · Cafeteria em Rio Preto</title>
+<meta name="claude:search" content="Prévia de site para a Café de Casa Cafeteria, em São José do Rio Preto: hero com copos e splash animados, cardápio real com preços, copo que mostra as camadas da bebida e teste para descobrir o café ideal. Visual marrom-café com creme e laranja, pedidos pelo WhatsApp.">
+<meta name="description" content="Café de Casa Cafeteria em Rio Preto. Café coado, expresso, cappuccino, pão na chapa e bolo caseirinho. Segunda a sexta, das 7h às 17h. Peça pelo WhatsApp.">
+<meta property="og:title" content="Café de Casa · Cafeteria em Rio Preto">
+<meta property="og:description" content="O essencial de todo dia, bem feito. Peça pelo WhatsApp.">
+<meta property="og:image" content="img/hero-cups.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Bitter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cafeteria de bairro, acolhedora, direta — "o essencial de todo dia, bem feito".
+   IDEA: a mesma página da referência (hero, cards, diferenciais, teste), com a identidade real da Café de Casa.
+   PICTURE: copos com a logo da casa, splash animado e grãos sobre fundo marrom-café.
+   COLOUR/TYPE: café #22160f, creme #f3e7d3, laranja da casinha #e07a2e; Oswald (como a logo) + Bitter (como o cardápio).
+   LAYOUT: header, hero, cardápio em cards, "Café de Casa é", teste, rodapé com endereço e horário. */
+:root{color-scheme:dark;--bg:#22160f;--ink:#f3e7d3;--mute:rgba(243,231,211,.66);--or:#e07a2e;--orInk:#1c120c;--card:rgba(243,231,211,.07);--line:rgba(243,231,211,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip;background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 Bitter,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(120% 60% at 20% 0%,#33221a 0%,transparent 60%),radial-gradient(90% 60% at 90% 70%,#2b1c14 0%,transparent 70%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+ background:repeating-radial-gradient(ellipse 140% 90% at 30% 40%,transparent 0 38px,rgba(255,255,255,.018) 39px 40px),repeating-radial-gradient(ellipse 120% 80% at 85% 80%,transparent 0 46px,rgba(0,0,0,.08) 47px 49px)}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 28px;border-radius:999px;background:var(--or);color:var(--orInk);font:600 15px Bitter,serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{background:#ee8a3c;transform:translateY(-1px)}
+.btn.soft{background:rgba(243,231,211,.16);color:var(--ink)}
+.btn.soft:hover{background:rgba(243,231,211,.24)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+
+<style>
+.hd{position:sticky;top:0;z-index:40;transition:background .4s}
+.hd.solid{background:rgba(34,22,15,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hd .wrap{display:flex;align-items:center;gap:20px;min-height:84px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:54px;height:auto}
+.logo span{font:500 20px Oswald,sans-serif;letter-spacing:.12em}
+.pill{margin:0 auto;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.pill a{text-decoration:none;font-size:14px;color:var(--mute);padding:8px 16px;border-radius:999px;transition:color .2s,background .2s}
+.pill a:hover{color:var(--ink)}
+.pill a.on{color:var(--ink);background:rgba(255,255,255,.08)}
+.tools{display:flex;align-items:center;gap:10px}
+.ic{width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,231,211,.35);display:grid;place-items:center;color:var(--ink);background:transparent;text-decoration:none}
+.ic svg{width:18px;height:18px}
+.hd .btn{min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:900px){.pill{display:none}.tools{margin-left:auto}.tools .ic:first-child{display:none}.logo span{display:none}}
+@media(max-width:420px){.hd .btn{padding:0 14px}}
+</style>
+<header class="hd" id="hd">
+ <div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Café de Casa, início"><img src="img/logo-light.webp" width="300" height="309" alt=""><span>CAFÉ DE CASA</span></a>
+  <nav class="pill" aria-label="Principal"><a class="on" href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#sobre">A casa</a><a href="#teste">Teste do café</a><a href="#contato">Endereço</a></nav>
+  <div class="tools">
+   <a class="ic" href="https://instagram.com/cafedecasacafeteria" aria-label="Instagram @cafedecasacafeteria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+   <a class="ic js-wa" data-msg="Olá! Quero fazer um pedido." href="#" aria-label="Pedir pelo WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+   <a class="btn js-wa" data-msg="Olá! Quero fazer um pedido." href="#">Fazer pedido</a>
+  </div>
+ </div>
+</header>
+
+<style>
+.hero{position:relative;padding:28px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(80vh,680px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:16px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#7fc28b}
+.eyebrow.closed i{background:#c9775a}
+.hero h1{font-size:clamp(40px,4.8vw,66px);color:var(--ink);max-width:10.5em;letter-spacing:.005em}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{margin-top:20px;font-size:17px;opacity:.9;max-width:30em}
+.hero .btn{margin-top:28px}
+.cups{position:relative;align-self:stretch;margin-top:-30px;margin-right:calc(-1 * max(5vw,16px))}
+.hs{position:absolute;right:2%;top:0;width:min(92%,500px);aspect-ratio:1000/1505;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hs img{position:absolute;inset:0;width:100%;height:100%}
+.hs .hb{filter:drop-shadow(0 40px 40px rgba(0,0,0,.45))}
+.hs .hsp{transform-origin:66.5% 42.9%;will-change:transform}
+.hs .hl{transform-origin:62.5% 11.6%;will-change:transform;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
+.hs canvas{position:absolute;left:-15%;top:-12%;width:130%;height:80%;pointer-events:none}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.cups{margin:0 auto;width:min(80vw,380px);height:auto}.hs{position:relative;right:auto;width:100%}}
+</style>
+<section class="hero" id="inicio">
+ <div class="wrap">
+  <div class="rv">
+   <p class="eyebrow" id="open"><i></i><span>Segunda a sexta, das 7h às 17h</span></p>
+   <h1>O essencial de todo dia, <em>bem feito.</em></h1>
+   <p>Café coado, expresso, cappuccino, pão na chapa e bolo caseirinho, pertinho de você na Rua São Paulo, em Rio Preto.</p>
+   <a class="btn" href="#cardapio">Ver o cardápio</a>
+  </div>
+  <div class="cups"><div class="hs" id="hs" role="img" aria-label="Dois copos da Café de Casa, um com a tampa saltando e café espirrando para cima">
+   <img class="hb" src="img/hero-base.webp" width="1000" height="1505" fetchpriority="high" alt="">
+   <img class="hsp" id="hsp" src="img/hero-splash.webp" width="1000" height="1505" alt="">
+   <img class="hl" id="hl" src="img/hero-lid.webp" width="1000" height="1505" alt="">
+   <canvas id="drops" aria-hidden="true"></canvas>
+  </div></div>
+ </div>
+</section>
+
+<style>
+.menu{position:relative;padding:60px 0 20px}
+.menu .ghost{position:absolute;left:50%;top:0;translate:-50% 0;font:600 clamp(90px,16vw,230px)/1 Oswald,sans-serif;color:rgba(243,231,211,.045);letter-spacing:.06em;pointer-events:none;white-space:nowrap;user-select:none}
+.beansL{position:absolute;left:max(0px,calc(50% - 640px));top:60px;width:min(19vw,230px);pointer-events:none;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4))}
+.cards{position:relative;display:flex;justify-content:center;gap:24px;padding-top:80px}
+.card{position:relative;width:206px;flex:none;padding:92px 18px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:center;transition:transform .35s,background .35s}
+.card:hover{transform:translateY(-4px);background:rgba(243,231,211,.1)}
+.card img{position:absolute;left:50%;top:-70px;translate:-50% 0;width:100px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45));transition:transform .4s}
+.card:hover img{transform:translateY(-6px) rotate(-3deg)}
+.badge{position:absolute;right:12px;top:12px;font-size:11px;font-weight:600;background:var(--ink);color:var(--orInk);padding:2px 8px;border-radius:999px}
+.card h3{font-size:21px}
+.card .d{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.5;min-height:3em}
+.buy{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.buy b{font:600 20px Oswald,sans-serif;white-space:nowrap}
+.plus{width:38px;height:38px;border-radius:50%;background:var(--or);color:var(--orInk);display:grid;place-items:center;text-decoration:none;font-size:22px;line-height:1;transition:transform .2s}
+.plus:hover{transform:scale(1.08)}
+.more{display:block;margin:26px auto 0;background:none;border:0;color:var(--mute);font:15px Bitter,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.more:hover{color:var(--ink)}
+@media(max-width:760px){.beansL{width:110px;top:20px;left:-20px;opacity:.85}.cards{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:80px 16px 8px;margin:0 -16px;scrollbar-width:none}.card{scroll-snap-align:center}}
+</style>
+<section class="menu" id="cardapio" aria-labelledby="cardapio-t">
+ <div class="ghost" aria-hidden="true">CAFÉ DE CASA</div>
+ <img class="beansL float" src="img/beans.webp" width="345" height="525" alt="" aria-hidden="true">
+ <div class="wrap">
+  <h2 id="cardapio-t" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Cardápio</h2>
+  <div class="cards rv" id="cards"></div>
+  <button class="more" id="fullmenu" type="button">Ver cardápio completo</button>
+ </div>
+</section>
+
+<style>
+.about{padding:110px 0 60px}
+.about h2{text-align:center;font-size:clamp(32px,3.4vw,44px);margin-bottom:56px;letter-spacing:.02em}
+.about h2 span{color:var(--or)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);gap:24px 40px;align-items:start}
+.col{display:grid;gap:64px}
+.f{position:relative;padding-left:24px}
+.f .n{position:absolute;left:-18px;top:-30px;font:600 128px/1 Oswald,sans-serif;color:rgba(243,231,211,.07);pointer-events:none}
+.f h3{position:relative;font-size:clamp(22px,2vw,26px);font-weight:500;line-height:1.25;letter-spacing:.01em}
+.f p{position:relative;margin-top:12px;padding-left:48px;font-size:14px;line-height:1.7;color:var(--mute);max-width:30em}
+.mid{display:grid;justify-items:center;gap:28px}
+.mid img{width:240px;filter:drop-shadow(0 40px 40px rgba(0,0,0,.5))}
+.peek{display:grid;justify-items:center;gap:14px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;border-radius:20px}
+.peek img{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.peek:hover img{transform:scale(1.03) rotate(-1.5deg)}
+.hint{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.hint i{width:8px;height:8px;border-radius:50%;background:var(--or);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(224,122,46,.55)}70%{box-shadow:0 0 0 10px rgba(224,122,46,0)}100%{box-shadow:0 0 0 0 rgba(224,122,46,0)}}
+@media(max-width:900px){.feat{grid-template-columns:1fr}.mid{order:-1}.mid img{width:180px}.col{gap:40px}.f p{padding-left:0}}
+</style>
+<section class="about" id="sobre">
+ <div class="wrap">
+  <h2 class="rv">CAFÉ DE CASA <span>é</span></h2>
+  <div class="feat">
+   <div class="col">
+    <div class="f rv"><span class="n" aria-hidden="true">1</span><h3>Café de todo dia</h3><p>Coado, pingado, expresso ou duplo. O café de sempre, servido do jeito que você toma em casa, a partir das 7h da manhã.</p></div>
+    <div class="f rv"><span class="n" aria-hidden="true">2</span><h3>Pão na chapa e lanche quente</h3><p>Misto quente, bauru, pão com ovo e pão com catupiry na chapa. Café da manhã completo para começar o dia sem pressa.</p></div>
+   </div>
+   <div class="mid rv"><button class="peek" id="peek" type="button" aria-haspopup="dialog" aria-label="Ver o que tem dentro do copo"><img class="bob" src="img/cup-big.webp" width="705" height="1097" alt="Copo da Café de Casa com cinta marrom e a logo da casa"><span class="hint"><i></i>Toque no copo para ver por dentro</span></button><a class="btn js-wa" data-msg="Olá! Quero fazer um pedido." href="#">Pedir agora</a></div>
+   <div class="col">
+    <div class="f rv"><span class="n" aria-hidden="true">3</span><h3>Bolo caseirinho e tortas</h3><p>Bolo simples ou com cobertura, pão de queijo e tortas de frango e palmito, além das novidades de doces que chegam na vitrine todo dia.</p></div>
+    <div class="f rv"><span class="n" aria-hidden="true">4</span><h3>Pertinho de você</h3><p>Na Rua São Paulo, 2103, sala 01, em Rio Preto. De segunda a sexta, das 7h às 17h, com pedido também pelo WhatsApp.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.quiz{position:relative;padding:150px 0 40px}
+.beansR{position:absolute;right:max(16px,calc(50% - 560px));top:-10px;width:200px;transform:scaleX(-1) rotate(14deg);pointer-events:none;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4))}
+.band{position:relative;display:flex;align-items:center;min-height:200px;padding:40px clamp(24px,5vw,60px);border-radius:24px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.band h2{font-size:clamp(26px,2.6vw,34px);line-height:1.2;max-width:15em;letter-spacing:.01em}
+.band .btn{margin-top:22px;min-height:40px;font-size:14px}
+.spoon{position:absolute;right:-40px;bottom:-60px;width:min(36vw,340px);transform:rotate(-58deg);transform-origin:60% 40%;pointer-events:none;filter:drop-shadow(0 24px 24px rgba(0,0,0,.45))}
+.band>div{position:relative;z-index:1}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;padding:72px 0 28px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.foot h3{font-size:16px;color:var(--ink);letter-spacing:.06em;margin-bottom:10px}
+.foot a{text-underline-offset:4px}
+.foot p+p{margin-top:4px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:18px 0 32px;font-size:12px;color:rgba(243,231,211,.42)}
+@media(max-width:760px){.beansR{width:110px;right:10px;top:40px}
+ .band{flex-direction:column;align-items:stretch;padding-bottom:0;overflow:visible}
+ .spoon{position:relative;right:auto;bottom:auto;width:170px;align-self:flex-end;margin:-10px 40px -36px 0;transform:rotate(-62deg);transform-origin:50% 50%}}
+</style>
+<section class="quiz" id="teste">
+ <img class="beansR float2" src="img/beans.webp" width="345" height="525" alt="" aria-hidden="true">
+ <div class="wrap">
+  <div class="band rv">
+   <div><h2>Descubra qual café combina mais com você</h2><button class="btn soft" id="openQuiz" type="button">Fazer o teste</button></div>
+   <img class="spoon" src="img/spoon.webp" width="347" height="497" alt="" aria-hidden="true">
+  </div>
+  <footer class="foot" id="contato">
+   <div><h3>ENDEREÇO</h3><p>Rua São Paulo, 2103, sala 01</p><p>São José do Rio Preto, SP</p><p><a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x94bdad9af424ba39:0xd3df9bb07a82cbaa">Abrir no Google Maps</a></p></div>
+   <div><h3>HORÁRIO</h3><p>Segunda a sexta, das 7h às 17h</p></div>
+   <div><h3>CONTATO</h3><p><a class="js-wa" data-msg="Olá!" href="#">WhatsApp (17) 99119-1676</a></p><p><a href="https://instagram.com/cafedecasacafeteria">@cafedecasacafeteria</a></p></div>
+  </footer>
+  <div class="legal"><span>Café de Casa Cafeteria · O essencial de todo dia, bem feito.</span><span>Prévia de site criada para apresentação.</span></div>
+ </div>
+</section>
+
+<style>
+.qm,.mm{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:16px;background:rgba(10,6,4,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.qm.open,.mm.open{display:grid}
+.qbox{width:min(100%,460px);background:#2c1d14;border:1px solid var(--line);border-radius:22px;padding:28px}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.qx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.qbox h3{font-size:26px;margin:14px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{min-height:48px;text-align:left;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:500 15px Bitter,serif;cursor:pointer}
+.opt:hover{background:rgba(255,255,255,.1)}
+.res{display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:center}
+.res img{width:90px}
+.res p{color:var(--mute);font-size:14px;margin-top:6px}
+.res .btn{margin-top:14px}
+/* cardápio completo */
+.mbox{width:min(100%,760px);max-height:calc(100vh - 32px);overflow:auto;background:#2c1d14;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:8px}
+.mhead h3{font-size:30px}
+.mhead p{color:var(--mute);font-size:14px;margin-top:4px}
+.mtabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.mtab{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mute);font:600 14px Bitter,serif;cursor:pointer}
+.mtab[aria-selected=true]{background:var(--or);color:var(--orInk);border-color:var(--or)}
+.mlist{list-style:none;margin:10px 0 0;padding:0}
+.mlist li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.mlist .nm{flex:1}
+.mlist .nm small{display:block;color:var(--mute);font-size:12px}
+.mlist .pr{font:500 17px Oswald,sans-serif;white-space:nowrap}
+.mlist a{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(224,122,46,.16);color:var(--or);text-decoration:none;font-size:20px}
+.mnote{margin-top:14px;font-size:13px;color:var(--mute)}
+</style>
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+ <div class="mbox">
+  <div class="mhead"><div><h3 id="mtitle">Cardápio</h3><p>Toque no + para pedir pelo WhatsApp.</p></div><button class="qx" id="mclose" type="button" aria-label="Fechar">×</button></div>
+  <div class="mtabs" role="tablist" id="mtabs"></div>
+  <ul class="mlist" id="mlist"></ul>
+  <p class="mnote">Todos os dias novidades em doces. Consulte a vitrine.</p>
+ </div>
+</div>
+
+<div class="qm" id="qm" role="dialog" aria-modal="true" aria-labelledby="qtitle">
+ <div class="qbox"><div class="qtop"><span id="qstep">Pergunta 1 de 3</span><button class="qx" id="qclose" type="button" aria-label="Fechar">×</button></div><div id="qbody"></div></div>
+</div>
+
+<style>
+.xr{position:fixed;inset:0;z-index:95;display:none;overflow:auto;background:rgba(10,6,4,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.xr.open{display:block}
+.xbox{position:relative;width:min(1040px,calc(100% - 32px));margin:max(24px,4vh) auto;padding:clamp(20px,3vw,36px);border-radius:26px;background:#2c1d14;border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3vw,40px)}
+.xclose{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
+.xtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;padding-right:56px}
+.xtab{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mute);font:600 14px Bitter,serif;cursor:pointer}
+.xtab[aria-selected=true]{background:var(--or);color:var(--orInk);border-color:var(--or)}
+.xview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.xstage{position:relative;width:100%;max-width:300px;aspect-ratio:705/1097;justify-self:end}
+.xstage img,.xstage svg{position:absolute;inset:0;width:100%;height:100%}
+.xstage img{clip-path:inset(0 0 79.2% 0)}
+.xstage svg{overflow:visible}
+.steam{position:absolute;left:30%;top:-4%;width:40%;height:14%;pointer-events:none}
+.steam b{position:absolute;bottom:0;width:30%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);filter:blur(6px);animation:steam 3.2s ease-in infinite;opacity:0}
+.steam b:nth-child(2){left:35%;animation-delay:1.1s}.steam b:nth-child(3){left:68%;animation-delay:2.1s}
+@keyframes steam{0%{transform:translateY(20%) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-90%) scale(1.3);opacity:0}}
+.lbls{position:relative;align-self:stretch}
+.lbl{position:absolute;display:flex;align-items:center;gap:10px;translate:0 -50%;opacity:0;transition:opacity .5s,transform .5s;transform:translateX(-8px)}
+.lbl.on{opacity:1;transform:none}
+.lbl::before{content:"";width:clamp(20px,4vw,48px);height:1px;background:rgba(243,231,211,.5);flex:none}
+.lbl b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.lbl span{display:block;font-size:12px;color:var(--mute)}
+.xinfo h3{font-size:clamp(26px,2.8vw,34px)}
+.xinfo .lead{margin-top:10px;color:var(--mute);font-size:15px}
+.bean{margin-top:22px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:18px 20px}
+.bean .top{display:flex;align-items:center;gap:14px}
+.bean .top img{width:46px;height:46px;object-fit:contain}
+.bean .top b{font:500 19px Oswald,sans-serif;display:block}
+.bean .top span{font-size:13px;color:var(--mute)}
+.bean dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.bean dt{color:var(--mute)}.bean dd{margin:0}
+.bean dd.todo{color:rgba(243,231,211,.42);font-style:italic}
+.xinfo .note{margin-top:10px;font-size:12px;color:rgba(243,231,211,.42)}
+.xinfo .btn{margin-top:18px}
+@media(max-width:820px){.xbox{grid-template-columns:1fr}.xstage{max-width:none}.xview{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
+</style>
+<div class="xr" id="xr" role="dialog" aria-modal="true" aria-labelledby="xtitle">
+ <div class="xbox">
+  <button class="xclose" id="xclose" type="button" aria-label="Fechar">×</button>
+  <div>
+   <div class="xtabs" role="tablist" aria-label="Bebida" id="xtabs"></div>
+   <div class="xview">
+    <div class="xstage">
+     <img src="img/cup-big.webp" width="705" height="1097" alt="">
+     <div class="steam" aria-hidden="true"><b></b><b></b><b></b></div>
+     <svg viewBox="0 0 705 1097" aria-hidden="true">
+      <defs>
+       <clipPath id="cone"><path d="M45 236 L660 236 L578 1058 Q574 1092 544 1092 L161 1092 Q131 1092 127 1058 Z"/></clipPath>
+       <clipPath id="lvl"><rect id="lvlRect" x="0" y="1097" width="705" height="0"/></clipPath>
+       <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#120b07" stop-opacity=".92"/><stop offset=".35" stop-color="#2e1f16" stop-opacity=".78"/><stop offset=".65" stop-color="#26190f" stop-opacity=".82"/><stop offset="1" stop-color="#0e0805" stop-opacity=".94"/></linearGradient>
+       <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".36" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+       <pattern id="bubbles" width="60" height="40" patternUnits="userSpaceOnUse"><circle cx="10" cy="12" r="4" fill="#fff" fill-opacity=".35"/><circle cx="34" cy="26" r="6" fill="#fff" fill-opacity=".25"/><circle cx="50" cy="8" r="3" fill="#fff" fill-opacity=".4"/><circle cx="22" cy="34" r="2.5" fill="#fff" fill-opacity=".35"/></pattern>
+      </defs>
+      <g clip-path="url(#cone)">
+       <rect id="glassR" x="0" y="228" width="705" height="870" fill="url(#glass)" opacity="0"/>
+       <g clip-path="url(#lvl)" id="layers"></g>
+       <g id="waveG" opacity="0"><path id="wave" fill="rgba(255,255,255,.14)"/></g>
+       <rect x="0" y="228" width="705" height="870" fill="url(#shade)" id="shadeR" opacity="0"/>
+      </g>
+      <path id="rimLine" d="M45 236 L660 236 L578 1058 Q574 1092 544 1092 L161 1092 Q131 1092 127 1058 Z" fill="none" stroke="rgba(243,231,211,.35)" stroke-width="2" opacity="0"/>
+     </svg>
+    </div>
+    <div class="lbls" id="lbls"></div>
+   </div>
+  </div>
+  <div class="xinfo">
+   <h3 id="xtitle">Por dentro do copo</h3>
+   <p class="lead" id="xlead"></p>
+   <div class="bean">
+    <div class="top"><img src="img/beans.webp" alt=""><div><b>O café da casa</b><span>Grão usado nas bebidas</span></div></div>
+    <dl>
+     <dt>Origem</dt><dd class="todo">a confirmar com a casa</dd>
+     <dt>Variedade</dt><dd class="todo">a confirmar com a casa</dd>
+     <dt>Torra</dt><dd class="todo">a confirmar com a casa</dd>
+     <dt>Notas</dt><dd class="todo">a confirmar com a casa</dd>
+    </dl>
+   </div>
+   <p class="note">Campos para preencher com os dados do café que a Café de Casa usa.</p>
+   <a class="btn" id="xorder" href="#">Pedir este café</a>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const WA='5517991191676';
+const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.body.classList.remove('no-js');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Cardápio real (fotos do cardápio da casa)
+const FULL=[
+ ['Bebidas quentes',[['Cappuccino','14,00'],['Café expresso','7,90'],['Café expresso duplo','12,90'],['Café coado','5,00'],['Pingado','7,00'],['Chocolate quente','14,00']]],
+ ['Bebidas geladas',[['Cappuccino gelado','14,90'],['Expresso tônica','15,90'],['Soda italiana','14,90','sabores'],['Suco Prats 300 ml','8,00'],['Suco Prats 900 ml','18,00'],['Coca lata','6,50'],['Coca KS','5,00'],['Coquinha zero 200 ml','3,50'],['Coquinha café 220 ml','4,50'],['Coca 1 litro pet','10,50'],['Refrigerante lata','5,00','Fanta, Guaraná, Sprite'],['Energético Monster','13,95'],['Energético Red Bull','13,95'],['Energético Bally','9,00'],['H2O','6,00'],['Água com ou sem gás','4,00'],['Água tônica','6,00'],['Schweppes Citrus','6,50']]],
+ ['Pães',[['Misto quente','13,90'],['Queijo quente','13,90'],['Pão mortadela e queijo','13,90'],['Bauru','14,90','presunto, queijo, tomate e orégano'],['Misto de peito de peru','16,90'],['Pão com ovo','9,90'],['Pão na chapa','5,90'],['Pão com catupiry na chapa','14,90']]],
+ ['Diversos',[['Pão de queijo pequeno','1,50'],['Salgado','9,00'],['Torta de frango','15,00'],['Torta de palmito','16,00'],['Ovos mexidos com bacon','12,90'],['Omelete simples','9,90'],['Omelete presunto e queijo','14,90'],['Bolo caseirinho','7,00'],['Bolo caseirinho com cobertura','9,00'],['Toddynho','5,00'],['Chamyto','3,50'],['Lanche frio','14,00','consulte disponibilidade'],['Adicional muçarela (1 fatia)','2,50'],['Adicional ovo','2,00'],['Adicional bacon (2 fatias)','4,50'],['Adicional tomate','1,50']]]
+];
+const MENU=[
+ {id:'cappuccino',n:'Cappuccino',d:'Espresso, leite vaporizado e espuma cremosa por cima.',p:'R$ 14,00',img:'img/cup-cappuccino.webp',tag:'Quente'},
+ {id:'expresso',n:'Café expresso',d:'Curto, encorpado e tirado na hora.',p:'R$ 7,90',img:'img/cup-expresso.webp',tag:'Quente'},
+ {id:'chocolate',n:'Chocolate quente',d:'Cremoso e encorpado, para tomar devagar.',p:'R$ 14,00',img:'img/cup-chocolate.webp',tag:'Quente'}
+];
+$('#cards').innerHTML=MENU.map(c=>`<article class="card"><img src="${c.img}" width="420" height="660" alt="Copo de ${c.n} da Café de Casa" loading="lazy"><span class="badge">${c.tag}</span><h3>${c.n}</h3><p class="d">${c.d}</p><div class="buy"><b>${c.p}</b><a class="plus" href="${wa('Olá! Quero 1 '+c.n+'.')}" aria-label="Pedir ${c.n} pelo WhatsApp">+</a></div></article>`).join('');
+$$('.js-wa').forEach(a=>a.href=wa(a.dataset.msg||'Olá!'));
+
+// Aberto agora? (horário de Brasília)
+{
+ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+ const d=now.getDay(),m=now.getHours()*60+now.getMinutes(),open=d>=1&&d<=5&&m>=420&&m<1020;
+ const el=$('#open');el.classList.toggle('closed',!open);
+ el.querySelector('span').textContent=open?'Aberto agora · até as 17h':'Fechado agora · seg a sex, das 7h às 17h';
+}
+
+// Cardápio completo
+{
+ const mm=$('#mm'),tabs=$('#mtabs'),list=$('#mlist');let last=null;
+ tabs.innerHTML=FULL.map(([t],i)=>`<button class="mtab" role="tab" type="button" data-i="${i}" aria-selected="${i===0}">${t}</button>`).join('');
+ const show=i=>{$$('.mtab',tabs).forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
+  list.innerHTML=FULL[i][1].map(([n,p,obs])=>`<li><span class="nm">${esc(n)}${obs?`<small>${esc(obs)}</small>`:''}</span><span class="pr">R$ ${p}</span><a href="${wa('Olá! Quero 1 '+n+'.')}" aria-label="Pedir ${esc(n)} pelo WhatsApp">+</a></li>`).join('')};
+ tabs.addEventListener('click',e=>{const b=e.target.closest('.mtab');if(b)show(+b.dataset.i)});
+ const open=()=>{last=document.activeElement;show(0);mm.classList.add('open');document.body.style.overflow='hidden';$('#mclose').focus()};
+ const close=()=>{mm.classList.remove('open');document.body.style.overflow='';last&&last.focus()};
+ $('#fullmenu').onclick=open;$('#mclose').onclick=close;
+ mm.addEventListener('click',e=>{if(e.target===mm)close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open'))close()});
+}
+
+// Header sólido e link ativo
+const hd=$('#hd'),links=$$('.pill a');
+addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>20),{passive:true});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.map(a=>$(a.getAttribute('href'))).forEach(s=>s&&so.observe(s));
+
+// Entradas suaves
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>{el.style.transitionDelay=(el.closest('.col')?Array.from(el.parentNode.children).indexOf(el)*.12:0)+'s';ro.observe(el)});
+
+// Flutuação dos grãos e do copo
+if(!calm&&Element.prototype.animate){
+ $$('.float').forEach(el=>el.animate([{transform:'translateY(0) rotate(0deg)'},{transform:'translateY(-14px) rotate(-4deg)'}],{duration:4200,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}));
+ $$('.float2').forEach(el=>el.animate([{transform:'scaleX(-1) rotate(14deg) translateY(0)'},{transform:'scaleX(-1) rotate(10deg) translateY(12px)'}],{duration:4800,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}));
+ $$('.bob').forEach(el=>el.animate([{transform:'translateY(0)'},{transform:'translateY(-10px)'}],{duration:3600,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}));
+}
+
+// Splash vivo no hero
+{
+ const hs=$('#hs'),sp=$('#hsp'),lid=$('#hl'),cv=$('#drops'),cx=cv.getContext('2d');
+ const RATIO=1.505,U0=.44,U1=.9,UC=.665,V0=.30,V1=.40,RIM=.43,CUPL=.39,CUPR=.94;
+ if(!calm&&Element.prototype.animate){
+  let P=[],W=0,H=0,dpr=1,on=true,last=performance.now(),acc=0;
+  const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr};
+  new ResizeObserver(size).observe(cv);size();
+  // canvas = 130% x 80% do copo, deslocado -15% / -12%
+  const imgH=()=>W/1.3*RATIO, X=u=>(u+.15)/1.3*W;
+  const spawn=(n,boost=1)=>{const ih=imgH();for(let k=0;k<n;k++){const u=U0+Math.random()*(U1-U0),v=V0+Math.random()*(V1-V0),dir=(u-UC)*2.2;
+   P.push({x:X(u),y:v*ih+.12*ih,vx:(dir+(Math.random()-.5)*.8)*ih*.3*boost,vy:-(0.55+Math.random()*.8)*ih*.55*boost,r:(1.2+Math.random()*3.6)*ih/840,life:0,max:1.1+Math.random()*.9})}};
+  const burst=n=>spawn(n,1.35);
+  const pop=()=>{
+   lid.animate([{transform:'translate(-3%,24%) rotate(14deg)'},{transform:'translate(0,-6%) rotate(-5deg)',offset:.55},{transform:'translate(0,0) rotate(0)'}],{duration:1300,easing:'cubic-bezier(.2,.8,.3,1)'});
+   sp.animate([{transform:'scale(.55,.4)',opacity:.2},{transform:'scale(1.06,1.12)',opacity:1,offset:.5},{transform:'scale(1,1)',opacity:1}],{duration:1100,easing:'cubic-bezier(.2,.8,.3,1)'});
+   burst(70)};
+  lid.animate([{transform:'translate(0,0) rotate(0deg)'},{transform:'translate(.6%,-2.4%) rotate(-3deg)'}],{duration:2600,direction:'alternate',iterations:Infinity,easing:'ease-in-out',delay:1300,composite:'add'});
+  sp.animate([{transform:'scale(1,1) skewX(0deg)'},{transform:'scale(.99,1.045) skewX(-1deg)',offset:.5},{transform:'scale(1.01,.985) skewX(.8deg)'}],{duration:1700,direction:'alternate',iterations:Infinity,easing:'ease-in-out',delay:1100,composite:'add'});
+  const draw=t=>{requestAnimationFrame(draw);const dt=Math.min(.05,(t-last)/1000);last=t;if(!on)return;
+   const ih=imgH(),g=ih*1.55,rimY=RIM*ih+.12*ih;
+   acc+=dt*16;while(acc>1){spawn(1);acc--}
+   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+   P=P.filter(p=>{p.life+=dt;p.vy+=g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(p.life>p.max||p.y>H+10)return false;
+    if(p.vy>0&&p.y>rimY&&p.x>X(CUPL)&&p.x<X(CUPR))return false;
+    const a=Math.min(1,(p.max-p.life)*3),spd=Math.hypot(p.vx,p.vy),ang=Math.atan2(p.vy,p.vx),st=1+Math.min(1.6,spd/(ih*1.4));
+    cx.save();cx.translate(p.x,p.y);cx.rotate(ang);cx.scale(st,1/st**.4);cx.globalAlpha=a;
+    const gr=cx.createRadialGradient(-p.r*.3,-p.r*.3,p.r*.1,0,0,p.r);gr.addColorStop(0,'#f6c47e');gr.addColorStop(.45,'#b0601f');gr.addColorStop(1,'rgba(70,30,8,.85)');
+    cx.fillStyle=gr;cx.beginPath();cx.arc(0,0,p.r,0,Math.PI*2);cx.fill();
+    cx.fillStyle='rgba(255,245,230,.85)';cx.beginPath();cx.arc(-p.r*.35,-p.r*.35,p.r*.22,0,Math.PI*2);cx.fill();cx.restore();return true})};
+  requestAnimationFrame(draw);
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;if(!on)cx.clearRect(0,0,cv.width,cv.height)}).observe(hs);
+  // clique: só o café mexe e respinga
+  const stir=()=>{sp.animate([{transform:'scale(1,1) rotate(0deg)'},{transform:'scale(1.05,1.14) rotate(-1.5deg)',offset:.25},{transform:'scale(.97,.93) rotate(1deg)',offset:.5},{transform:'scale(1.02,1.05) rotate(-.5deg)',offset:.75},{transform:'scale(1,1) rotate(0deg)'}],{duration:900,easing:'ease-out',composite:'add'});burst(55)};
+  hs.addEventListener('click',stir);
+  ($('.hb').complete&&lid.complete)?setTimeout(pop,250):addEventListener('load',()=>setTimeout(pop,250),{once:true});
+ }
+}
+
+// Copo por dentro
+{
+ const DRINKS={
+  cappuccino:{n:'Cappuccino',lead:'Espresso na base, leite vaporizado e uma camada de espuma cremosa por cima.',order:'Cappuccino',L:[['Espresso','base',.30,'#2a1206','#5a2b10'],['Leite vaporizado','cremoso',.33,'#9a6a43','#c79f78'],['Espuma de leite','por cima',.28,'#e6d6bf','#f6ecdd',1]]},
+  pingado:{n:'Pingado',lead:'O clássico da padaria: café coado com leite quente, do jeito de casa.',order:'Pingado',L:[['Café coado','passado na hora',.42,'#2f1508','#5f2f12'],['Leite quente','na medida',.48,'#b48a63','#dcc0a0']]},
+  chocolate:{n:'Chocolate quente',lead:'Chocolate cremoso e encorpado, com espuma leve por cima.',order:'Chocolate quente',L:[['Chocolate cremoso','encorpado',.78,'#3a1a0b','#6b3a1c'],['Espuma','leve',.12,'#cdb092','#ead9c4',1]]}
+ };
+ const TOP=236,BOT=1092,BH=BOT-TOP,NS='http://www.w3.org/2000/svg';
+ const xr=$('#xr'),tabs=$('#xtabs'),layers=$('#layers'),rect=$('#lvlRect'),lbls=$('#lbls'),wave=$('#wave'),waveG=$('#waveG');
+ const rightX=y=>660-(y-TOP)*(82/822);
+ let cur=null,level=BOT,anim=null,last=null,waveOn=false;
+ tabs.innerHTML=Object.entries(DRINKS).map(([id,d])=>`<button class="xtab" role="tab" type="button" data-id="${id}" aria-selected="false">${d.n}</button>`).join('');
+ const setLevel=y=>{level=y;rect.setAttribute('y',y);rect.setAttribute('height',BOT-y);$$('.lbl',lbls).forEach(l=>l.classList.toggle('on',y<=+l.dataset.y))};
+ const tween=(to,ms,done)=>{cancelAnimationFrame(anim);const from=level,t0=performance.now();
+  if(calm){setLevel(to);done&&done();return}
+  const step=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setLevel(from+(to-from)*e);k<1?anim=requestAnimationFrame(step):done&&done()};anim=requestAnimationFrame(step)};
+ const build=id=>{
+  const d=DRINKS[id];layers.innerHTML='';
+  let y=BOT;const parts=[];
+  d.L.forEach(([n,q,f,c1,c2,foam],i)=>{const h=f*BH,top=y-h;
+   const g=document.createElementNS(NS,'linearGradient');g.id='lg'+i;g.setAttribute('x1','0');g.setAttribute('y1','0');g.setAttribute('x2','0');g.setAttribute('y2','1');
+   g.innerHTML=`<stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/>`;layers.appendChild(g);
+   const r=document.createElementNS(NS,'rect');r.setAttribute('x',0);r.setAttribute('y',top-2);r.setAttribute('width',705);r.setAttribute('height',h+4);r.setAttribute('fill',`url(#lg${i})`);layers.appendChild(r);
+   const t2=document.createElementNS(NS,'rect');t2.setAttribute('x',0);t2.setAttribute('y',top);t2.setAttribute('width',705);
+   if(foam){t2.setAttribute('height',h);t2.setAttribute('fill','url(#bubbles)')}else{t2.setAttribute('height',6);t2.setAttribute('fill','rgba(255,220,170,.18)')}
+   layers.appendChild(t2);parts.push({n,q,mid:top+h/2});y=top});
+  d.top=y;
+  lbls.innerHTML=parts.map(p=>`<div class="lbl" data-y="${p.mid}" style="top:${(p.mid/1097*100).toFixed(2)}%;left:-${((705-rightX(p.mid))/705*100+6).toFixed(1)}%"><div><b>${p.n}</b><span>${p.q}</span></div></div>`).join('');
+  $('#xlead').textContent=d.lead;$('#xtitle').textContent=d.n+' por dentro';
+  $('#xorder').href=wa('Olá! Quero 1 '+d.order+'.');
+  $$('.xtab',tabs).forEach(t=>t.setAttribute('aria-selected',t.dataset.id===id));
+  return d};
+ const fill=id=>{const go=()=>{cur=id;const d=build(id);setLevel(BOT);waveOn=true;waveG.setAttribute('opacity','1');tween(d.top,1700)};
+  if(cur&&level<BOT-2)tween(BOT,650,go);else go()};
+ const drawWave=t=>{if(!xr.classList.contains('open'))return;requestAnimationFrame(drawWave);if(!waveOn)return;
+  const y=level,amp=Math.min(8,(BOT-y)/40);let d=`M0 ${y+30}`;
+  for(let x=0;x<=705;x+=15)d+=` L${x} ${(y+Math.sin(x/55+t/420)*amp+Math.sin(x/23-t/260)*amp*.4).toFixed(1)}`;
+  wave.setAttribute('d',d+` L705 ${y+30} Z`)};
+ const open=()=>{last=document.activeElement;xr.classList.add('open');document.body.style.overflow='hidden';
+  ['#glassR','#shadeR','#rimLine'].forEach(s=>calm?$(s).setAttribute('opacity',1):$(s).animate([{opacity:0},{opacity:1}],{duration:600,fill:'forwards',easing:'ease-out'}));
+  cur=null;setLevel(BOT);requestAnimationFrame(drawWave);setTimeout(()=>fill('cappuccino'),calm?0:450);$('#xclose').focus()};
+ const close=()=>{xr.classList.remove('open');document.body.style.overflow='';cancelAnimationFrame(anim);waveOn=false;last&&last.focus()};
+ $('#peek').addEventListener('click',open);$('#xclose').addEventListener('click',close);
+ xr.addEventListener('click',e=>{if(e.target===xr)close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&xr.classList.contains('open'))close()});
+ tabs.addEventListener('click',e=>{const b=e.target.closest('.xtab');if(b&&b.dataset.id!==cur)fill(b.dataset.id)});
+}
+
+// Teste do café
+{
+ const Q=[
+  {q:'Como você gosta do café?',o:[['Forte e curto','f'],['Equilibrado, com leite','e'],['Doce e cremoso','d']]},
+  {q:'Que hora do dia é o seu café?',o:[['Logo cedo, para acordar','f'],['No meio da tarde','e'],['Quando bate vontade de doce','d']]},
+  {q:'E para acompanhar?',o:[['Nada, só o café','f'],['Pão na chapa ou pão de queijo','e'],['Bolo caseirinho','d']]}
+ ];
+ const R={f:'expresso',e:'cappuccino',d:'chocolate'};
+ const qm=$('#qm'),qb=$('#qbody'),qs=$('#qstep');let ans=[],last=null;
+ const show=i=>{
+  if(i<Q.length){qs.textContent=`Pergunta ${i+1} de ${Q.length}`;qb.innerHTML=`<h3 id="qtitle">${Q[i].q}</h3><div class="opts">${Q[i].o.map(([t,v])=>`<button class="opt" type="button" data-v="${v}">${t}</button>`).join('')}</div>`;
+   $$('.opt',qb).forEach(b=>b.onclick=()=>{ans.push(b.dataset.v);show(i+1)});$('.opt',qb).focus();return}
+  const cnt={};ans.forEach(v=>cnt[v]=(cnt[v]||0)+1);const k=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(b==='e')-(a==='e'))[0];
+  const c=MENU.find(m=>m.id===R[k]);qs.textContent='Resultado';
+  qb.innerHTML=`<h3 id="qtitle">Seu café é o ${c.n}</h3><div class="res"><img src="${c.img}" alt=""><div><b>${c.n} · <span style="white-space:nowrap">${c.p}</span></b><p>${c.d}</p><a class="btn" href="${wa('Olá! Fiz o teste no site e deu '+c.n+'. Quero pedir um.')}">Pedir pelo WhatsApp</a></div></div>`};
+ const open=()=>{ans=[];last=document.activeElement;qm.classList.add('open');show(0)};
+ const close=()=>{qm.classList.remove('open');last&&last.focus()};
+ $('#openQuiz').onclick=open;$('#qclose').onclick=close;
+ qm.addEventListener('click',e=>{if(e.target===qm)close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&qm.classList.contains('open'))close()});
+}
+}
+</script>
+</body>
+</html>

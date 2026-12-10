@@ -391,9 +391,9 @@ links.map(a=>$(a.getAttribute('href'))).forEach(s=>s&&so.observe(s));
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(el=>{el.style.transitionDelay=(el.closest('.col')?Array.from(el.parentNode.children).indexOf(el)*.12:0)+'s';ro.observe(el)});
 
-// Flutuação dos grãos e do copo
-if(!calm&&Element.prototype.animate){
- $$('.float').forEach(el=>el.animate([{transform:'translateY(0) rotate(0deg)'},{transform:'translateY(-14px) rotate(-4deg)'}],{duration:4200,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}));
+// Flutuação dos grãos e do copo (também com 'reduzir movimento', só que mais lenta)
+if(Element.prototype.animate){
+ $$('.float').forEach(el=>el.animate([{transform:'translateY(0) rotate(0deg)'},{transform:'translateY(-14px) rotate(-4deg)'}],{duration:calm?7000:4200,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}));
  $$('.float2').forEach(el=>el.animate([{transform:'scaleX(-1) rotate(14deg) translateY(0)'},{transform:'scaleX(-1) rotate(10deg) translateY(12px)'}],{duration:4800,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}));
  $$('.bob').forEach(el=>el.animate([{transform:'translateY(0)'},{transform:'translateY(-10px)'}],{duration:3600,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}));
 }
@@ -402,7 +402,7 @@ if(!calm&&Element.prototype.animate){
 {
  const hs=$('#hs'),sp=$('#hsp'),lid=$('#hl'),cv=$('#drops'),cx=cv.getContext('2d');
  const RATIO=1.505,U0=.44,U1=.9,UC=.665,V0=.30,V1=.40,RIM=.43,CUPL=.39,CUPR=.94;
- if(!calm&&Element.prototype.animate){
+ if(Element.prototype.animate){
   let P=[],W=0,H=0,dpr=1,on=true,last=performance.now(),acc=0;
   const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr};
   new ResizeObserver(size).observe(cv);size();
@@ -419,7 +419,7 @@ if(!calm&&Element.prototype.animate){
   sp.animate([{transform:'scale(1,1) skewX(0deg)'},{transform:'scale(.99,1.045) skewX(-1deg)',offset:.5},{transform:'scale(1.01,.985) skewX(.8deg)'}],{duration:1700,direction:'alternate',iterations:Infinity,easing:'ease-in-out',delay:1100,composite:'add'});
   const draw=t=>{requestAnimationFrame(draw);const dt=Math.min(.05,(t-last)/1000);last=t;if(!on)return;
    const ih=imgH(),g=ih*1.55,rimY=RIM*ih+.12*ih;
-   acc+=dt*16;while(acc>1){spawn(1);acc--}
+   acc+=dt*(calm?6:16);while(acc>1){spawn(1);acc--}
    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
    P=P.filter(p=>{p.life+=dt;p.vy+=g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
     if(p.life>p.max||p.y>H+10)return false;
@@ -434,7 +434,7 @@ if(!calm&&Element.prototype.animate){
   // clique: só o café mexe e respinga
   const stir=()=>{sp.animate([{transform:'scale(1,1) rotate(0deg)'},{transform:'scale(1.05,1.14) rotate(-1.5deg)',offset:.25},{transform:'scale(.97,.93) rotate(1deg)',offset:.5},{transform:'scale(1.02,1.05) rotate(-.5deg)',offset:.75},{transform:'scale(1,1) rotate(0deg)'}],{duration:900,easing:'ease-out',composite:'add'});burst(55)};
   hs.addEventListener('click',stir);
-  ($('.hb').complete&&lid.complete)?setTimeout(pop,250):addEventListener('load',()=>setTimeout(pop,250),{once:true});
+  if(!calm)($('.hb').complete&&lid.complete)?setTimeout(pop,250):addEventListener('load',()=>setTimeout(pop,250),{once:true});
  }
 }
 
@@ -452,7 +452,6 @@ if(!calm&&Element.prototype.animate){
  tabs.innerHTML=Object.entries(DRINKS).map(([id,d])=>`<button class="xtab" role="tab" type="button" data-id="${id}" aria-selected="false">${d.n}</button>`).join('');
  const setLevel=y=>{level=y;rect.setAttribute('y',y);rect.setAttribute('height',BOT-y);$$('.lbl',lbls).forEach(l=>l.classList.toggle('on',y<=+l.dataset.y))};
  const tween=(to,ms,done)=>{cancelAnimationFrame(anim);const from=level,t0=performance.now();
-  if(calm){setLevel(to);done&&done();return}
   const step=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setLevel(from+(to-from)*e);k<1?anim=requestAnimationFrame(step):done&&done()};anim=requestAnimationFrame(step)};
  const build=id=>{
   const d=DRINKS[id];layers.innerHTML='';
